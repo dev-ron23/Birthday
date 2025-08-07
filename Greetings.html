@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Palu 💖</title>
+    <style>
+        /* --- General & Variables --- */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap');
+
+        :root {
+            --pink: #ff69b4;
+            --light-pink: #ffb3d9;
+            --purple: #8a2be2;
+            --text-color: #f0f6fc;
+            --bg-color: #0d1117;
+            --glow-color: #ff1493;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: none;
+        }
+        
+        #particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-color: var(--bg-color);
+        }
+
+        .section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+            z-index: 10;
+        }
+
+        .section.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(45deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px var(--glow-color);
+            animation: glow-pulse 3s infinite alternate;
+            z-index: 2;
+        }
+        
+        p.greeting {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 20px auto;
+            color: var(--text-color);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: text-fade-in 2s forwards;
+        }
+
+        @keyframes text-fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--light-pink), var(--pink));
+            color: var(--bg-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--pink);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 2;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--light-pink);
+        }
+
+        .typing-text {
+            font-size: clamp(1rem, 3vw, 2rem);
+            color: var(--light-pink);
+            margin-top: 20px;
+            z-index: 2;
+        }
+
+        /* --- Loading Screen --- */
+        #loading {
+            background-color: #000;
+        }
+        .matrix-text {
+            font-family: 'Major Mono Display', monospace;
+            color: var(--pink);
+            text-shadow: 0 0 5px var(--pink);
+        }
+
+        /* --- Magical Cursor --- */
+        .cursor-trail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            animation: fadeOut 1s forwards;
+            z-index: 9999;
+        }
+        .cursor-trail::before {
+            content: '💖';
+            font-size: 20px;
+        }
+        @keyframes fadeOut {
+            to {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* --- Gift Box & Fireworks --- */
+        #gift-box-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            animation: float 3s infinite alternate;
+            z-index: 2;
+            cursor: pointer;
+        }
+        #gift-box {
+            width: 100%;
+            height: 100%;
+            background: url('https://cdn-icons-png.flaticon.com/512/1000/1000962.png') no-repeat center center;
+            background-size: contain;
+            transition: transform 0.5s ease-in-out;
+            filter: drop-shadow(0 0 10px var(--pink));
+        }
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-20px); }
+        }
+        .firework {
+            position: absolute;
+            opacity: 0;
+            animation: firework-explode 1s ease-out forwards;
+        }
+        .firework::before {
+            content: '💥';
+            font-size: 5rem;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+        @keyframes firework-explode {
+            0% { transform: scale(0.1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* --- Heart Rain --- */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            animation: fall 5s linear forwards;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            color: var(--pink);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100px); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+        }
+
+        /* --- Memory Gallery --- */
+        #gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px var(--pink);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.1);
+        }
+        .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+}
+
+        
+        /* --- Final Reveal --- */
+        #final-reveal h1 {
+            animation: final-glow 2s infinite alternate;
+        }
+        #final-reveal p {
+            animation: final-glow 2s infinite alternate-reverse;
+        }
+        
+        @keyframes glow-pulse {
+            0% { text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color); }
+            100% { text-shadow: 0 0 20px var(--glow-color), 0 0 40px var(--glow-color); }
+        }
+        @keyframes final-glow {
+            from { text-shadow: 0 0 10px var(--purple), 0 0 20px var(--purple); }
+            to { text-shadow: 0 0 20px var(--pink), 0 0 40px var(--pink); }
+        }
+
+        .next-btn-container {
+            margin-top: 40px;
+            z-index: 2;
+        }
+
+        /* --- Mobile Optimization --- */
+        @media (max-width: 768px) {
+            h1, h2 {
+                font-size: clamp(2rem, 10vw, 4rem);
+            }
+            .greeting {
+                font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+            }
+            button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            .gallery-item {
+                width: 150px;
+                height: 150px;
+            }
+            #gift-box-container {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-bg"></canvas>
+
+    <audio id="background-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <button onclick="toggleMusic()" style="position:fixed; bottom:20px; right:20px; font-size:1rem; padding:10px; z-index:100; color:#fff; background:rgba(0,0,0,0.5); border-radius:50%; width:40px; height:40px; line-height:20px;">🎵</button>
+
+    <div id="loading" class="section active">
+        <h2 class="matrix-text">Decrypting love...</h2>
+        <p class="matrix-text">Scanning emotions...</p>
+    </div>
+
+    <div id="landing" class="section">
+        <h1>🎉✨ Happy Birthday, My Universe! ✨🎉</h1>
+        <p class="typing-text">The journey to a universe of love begins here...</p>
+        <div class="next-btn-container">
+            <button onclick="nextPage('emotional')">Start the Journey 💌</button>
+        </div>
+    </div>
+
+    <div id="emotional" class="section">
+        <h2>To My Dearest Palak,</h2>
+        <p class="greeting">
+            On this day, the universe paused to create a star that would shine brighter than any other—you. 
+            From shared secrets to silly laughs, every memory with you is a gift I treasure. You are more than a sister; you are my greatest adventure.
+        </p>
+        <div class="next-btn-container">
+            <button onclick="nextPage('giftbox')">Next Surprise!</button>
+        </div>
+    </div>
+
+    <div id="giftbox" class="section">
+        <h2>A Magic Gift Box!</h2>
+        <p class="typing-text">Click the box to open your surprise!</p>
+        <div id="gift-box-container" onclick="openGiftBox()">
+            <div id="gift-box"></div>
+        </div>
+        <div id="gift-message" style="display:none; margin-top:20px; z-index:5;">
+            <p class="greeting">SURPRISE: This box contains 1000 invisible hugs 💕 and one real gift 🎁</p>
+            <div class="next-btn-container">
+                <button onclick="nextPage('gallery')">See Our Memories</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery" class="section">
+        <h2 style="font-family: 'Poppins', sans-serif;">Memories that Made Us...</h2>
+        <p class="typing-text">From silly selfies to sweet secrets...</p>
+        <div id="gallery-container">
+            </div>
+        <div class="next-btn-container">
+            <button onclick="nextPage('final-reveal')">Final Surprise!</button>
+        </div>
+    </div>
+
+    <div id="final-reveal" class="section">
+        <p style="font-size:clamp(1rem, 2vw, 1.5rem);">In a world full of stars, you shine the brightest...</p>
+        <h1>🎁💖 The Real Gift Was You 💖🎁</h1>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.section');
+        const audio = document.getElementById('background-music');
+        const particleBgCanvas = document.getElementById('particle-bg');
+        const particleBgCtx = particleBgCanvas.getContext('2d');
+        let musicPlaying = false;
+        let w, h;
+        let particles = [];
+        let mouse = { x: undefined, y: undefined };
+
+        // --- General Functions ---
+        function resizeCanvas() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            particleBgCanvas.width = w;
+            particleBgCanvas.height = h;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        document.addEventListener('mousemove', e => {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = `${e.clientX - 15}px`;
+            trail.style.top = `${e.clientY - 15}px`;
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1000);
+        });
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                audio.pause();
+                musicPlaying = false;
+            } else {
+                audio.play();
+                musicPlaying = true;
+            }
+        }
+
+        function nextPage(id) {
+            sections.forEach(s => s.classList.remove('active'));
+            const next = document.getElementById(id);
+            next.classList.add('active');
+            if (id === 'landing') {
+                typeTypingText(document.querySelector('#landing .typing-text'), "The journey to a universe of love begins here...", 50);
+            }
+            if (id === 'emotional') {
+                audio.play();
+                musicPlaying = true;
+            }
+            if (id === 'gallery') {
+                loadGallery();
+            }
+            if (id === 'final-reveal') {
+                createHeartRain(50);
+            }
+        }
+
+        // --- Typing Effect ---
+        function typeTypingText(element, text, speed) {
+            element.textContent = '';
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // --- Page Logic ---
+        window.onload = () => {
+            resizeCanvas();
+            // Loading Screen Typing Effect
+            const loadingScreen = document.getElementById('loading');
+            const loadingText = loadingScreen.querySelector('h2');
+            const loadingMessages = ["Decrypting love...", "Scanning emotions...", "Initiating birthday protocol...", "Loading memories..."];
+            let loadingIndex = 0;
+            function cycleLoadingText() {
+                loadingText.textContent = loadingMessages[loadingIndex];
+                loadingIndex = (loadingIndex + 1) % loadingMessages.length;
+            }
+            setInterval(cycleLoadingText, 1500);
+
+            setTimeout(() => {
+                nextPage('landing');
+            }, 6000);
+        };
+        
+        // Gift Box Surprise
+        function openGiftBox() {
+            const giftBoxContainer = document.getElementById('gift-box-container');
+            const giftMessage = document.getElementById('gift-message');
+            giftBoxContainer.onclick = null; // Disable clicking again
+            
+            // Create the firework effect
+            for (let i = 0; i < 5; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = `${Math.random() * w}px`;
+                firework.style.top = `${Math.random() * h}px`;
+                firework.style.animationDelay = `${i * 0.2}s`;
+                document.body.appendChild(firework);
+                setTimeout(() => firework.remove(), 1500);
+            }
+            
+            // Hide the gift box and show the message
+            setTimeout(() => {
+                giftBoxContainer.style.display = 'none';
+                giftMessage.style.display = 'block';
+            }, 1000);
+        }
+
+        // Memory Gallery
+        function loadGallery() {
+    const images = [
+        'https://i.ibb.co/TxYJjtJg/image1.jpg',
+        'https://i.ibb.co/cS1Ntzmj/image2.jpg',
+        'https://i.ibb.co/JFBSbW7Z/image3.jpg',
+        'https://i.ibb.co/Ld1HVXsR/image4.jpg',
+        'https://i.ibb.co/Nd9sVSP5/image5.jpg',
+        'https://i.ibb.co/G45zWT3Q/image6.jpg' // Newly uploaded portrait image
+    ];
+    const galleryContainer = document.getElementById('gallery-container');
+    galleryContainer.innerHTML = '';
+    images.forEach(src => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.innerHTML = `<img src="${src}" alt="Memory">`;
+        galleryContainer.appendChild(item);
+    });
+}
+
+
+
+        // Heart Rain for Final Reveal
+        function createHeartRain(count) {
+            for(let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💖';
+                heart.style.left = `${Math.random() * w}px`;
+                heart.style.animationDelay = `${Math.random() * 2}s`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }
+        }
+        
+        // --- Particle Background Physics ---
+        class Particle {
+            constructor() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h;
+                this.size = Math.random() * 2 + 1;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.color = `hsla(${Math.random() * 360}, 100%, 75%, 0.5)`;
+            }
+
+            draw() {
+                particleBgCtx.fillStyle = this.color;
+                particleBgCtx.beginPath();
+                particleBgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                particleBgCtx.closePath();
+                particleBgCtx.fill();
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > w) this.vx = -this.vx;
+                if (this.y < 0 || this.y > h) this.vy = -this.vy;
+
+                // Simple interaction with mouse
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 100) {
+                    let forceDirectionX = dx / distance;
+                    let forceDirectionY = dy / distance;
+                    this.x -= forceDirectionX * 1;
+                    this.y -= forceDirectionY * 1;
+                }
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 200; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            particleBgCtx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+        }
+        
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
